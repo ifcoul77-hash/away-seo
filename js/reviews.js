@@ -2,9 +2,9 @@
 'use strict';
 var createClient = window.supabase && window.supabase.createClient;
 if (!createClient) { return; }
-const supabaseUrl = 'https://nbuexyhwmomaaakyfasn.supabase.co';
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5idWV4eWh3bW9tYWFha3lmYXNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3NTYyMTQsImV4cCI6MjEwNDMzMjIxNH0.Nfd8fQeze0idl5k0R56jWl0AGJkFbufueFXOLpfpOeI';
-const sb = createClient(supabaseUrl, supabaseAnonKey);
+const supabaseUrl = 'https://egvustoafwtenkiatcxq.supabase.co';
+const supabaseAnonKey = 'sb_publishable_QR0wG54Fc-VopWaF_2wQdg_vvZjzhH1';
+const sb = createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 
 const reviewsList = document.getElementById('reviews-list');
 const reviewForm = document.getElementById('review-form');

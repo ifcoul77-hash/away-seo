@@ -7,3 +7,18 @@
 .fab-col{position:fixed;left:16px;bottom:84px;z-index:95;display:flex;flex-direction:column;gap:10px}.fab-round{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s;text-decoration:none}.fab-round:hover{transform:scale(1.08)}.fab-round svg{width:26px;height:26px;fill:#fff}.fab-rv{background:#f59e0b;color:#0f172a;font-size:22px;line-height:1;font-weight:700}.fab-fbk{background:#1877F2}.fab-wap{background:#128C7E}.price-amount .currency.after{vertical-align:baseline;font-size:20px}@media (max-width:768px){.fab-col{left:12px;bottom:78px;gap:8px}.fab-round{width:44px;height:44px}.fab-round svg{width:24px;height:24px}.back-to-top{bottom:78px}}
 
 .svc-qa{margin:18px 0 4px;border-top:1px solid #e2e8f0;padding-top:6px}.svc-qa h3{font-size:16px;color:var(--navy);margin:16px 0 4px}.svc-qa p{margin:0;color:var(--slate-light);font-size:15px}.how-steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}.how-steps li{counter-increment:s;position:relative;padding:0 0 12px 44px;font-size:15px;color:var(--slate-light);line-height:1.55}.how-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy-2);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}.about-card textarea,.about-card select{width:100%}
+
+.article-cover{margin:0 0 26px}.article-cover img{display:block;width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* V17 : palette ciel et soleil. A = boutons principaux, B = boutons secondaires */
+:root{--sky:#38bdf8;--sky-deep:#0ea5e9;--sky-bg:#e0f2fe;--sun:#fbbf24;--grad-sun-sky:linear-gradient(135deg,#38bdf8 0%,#fbbf24 50%,#38bdf8 100%)}
+.hero-cta,.cta-banner .cta-btn,.price-card.featured .price-btn,.sticky-bottom-bar .sticky-cta,.cookie-btn-accept{background:var(--grad-sun-sky);background-size:200% 100%;background-position:0 0;color:var(--navy);transition:background-position .45s ease,transform .25s ease,box-shadow .25s ease}
+.hero-cta:hover,.cta-banner .cta-btn:hover,.price-card.featured .price-btn:hover,.sticky-bottom-bar .sticky-cta:hover,.cookie-btn-accept:hover{background:var(--grad-sun-sky);background-size:200% 100%;background-position:100% 0;color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,189,248,.35)}
+.btn-submit,.merci-box .btn-back,.price-card .price-btn{background:var(--navy-2);color:#fff;transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .2s ease}
+.btn-submit:hover,.merci-box .btn-back:hover,.price-card .price-btn:hover{background:var(--sky-deep);color:var(--navy);box-shadow:inset 0 -3px 0 var(--sun)}
+.price-card.featured .price-btn:hover{box-shadow:0 8px 24px rgba(56,189,248,.35)}
+.nav-links a:hover{background:var(--sky-bg);color:var(--navy)}
+.ai-summary-bar .ai-btn:hover{border-color:var(--sky-deep);background:var(--sky-bg)}
+.hero-cta-secondary:hover{border-color:var(--sky)}
+.hero-cta:focus-visible,.cta-btn:focus-visible,.price-btn:focus-visible,.sticky-cta:focus-visible,.btn-submit:focus-visible,.btn-back:focus-visible,.cookie-btn:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hero-cta,.cta-btn,.price-btn,.sticky-cta,.btn-submit,.btn-back,.cookie-btn{transition:none}.hero-cta:hover,.cta-btn:hover,.price-btn:hover,.sticky-cta:hover,.btn-back:hover{transform:none}}
