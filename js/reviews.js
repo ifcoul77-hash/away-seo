@@ -121,7 +121,7 @@ reviewForm.addEventListener('submit', async (e) => {
     approved: false,
   };
 
-  if (!payload.name || !payload.text || !payload.rating) {
+  if (!payload.name || payload.text.length < 10 || !payload.rating) {
     reviewStatus.style.display = 'block';
     reviewStatus.style.color = '#dc2626';
     reviewStatus.textContent = t('Please fill in all required fields.', 'Veuillez remplir tous les champs obligatoires.');
