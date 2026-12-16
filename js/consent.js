@@ -1,18 +1,23 @@
 (function () {
   'use strict';
   var GA_MEASUREMENT_ID = 'G-9WF0KPJ19F';
-  var KEY = 'consent-v2';
+  var CLARITY_ID = 'zaj7ewitwc';
+  var KEY = 'consent-v3'; // v3 : ajout de Clarity, un ancien "accepté" ne le couvre pas
+  var PREV_KEY = 'consent-v2';
   var OLD_KEY = 'ga-consent';
   var MAX_AGE_MS = 182 * 24 * 60 * 60 * 1000; // 6 mois, puis le choix est redemandé
 
   function read() {
     try {
       var raw = localStorage.getItem(KEY);
+      var fromPrev = !raw;
+      if (fromPrev) raw = localStorage.getItem(PREV_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || (o.v !== 'accepted' && o.v !== 'declined') || typeof o.t !== 'number') return null;
       var age = Date.now() - o.t;
       if (age < -60000 || age > MAX_AGE_MS) return null;
+      if (fromPrev && o.v !== 'declined') return null; // seul un refus antérieur est conservé
       return o.v;
     } catch (e) { return null; }
   }
@@ -20,6 +25,7 @@
     try {
       localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() }));
       localStorage.removeItem(OLD_KEY);
+      localStorage.removeItem(PREV_KEY);
     } catch (e) {}
   }
 
@@ -37,17 +43,17 @@
   var TEXTS = {
     en: {
       title: 'Cookies and audience measurement',
-      message: 'We measure audience with Google Analytics, only if you accept. Declining changes nothing about your visit, and nothing is stored before your choice. You can change your mind at any time with “Cookie settings” at the bottom of each page. See our',
+      message: 'We measure audience with Google Analytics and Microsoft Clarity (which replays visits and draws heatmaps), only if you accept. Declining changes nothing about your visit, and nothing is stored before your choice. You can change your mind at any time with “Cookie settings” at the bottom of each page. See our',
       link: 'Privacy Policy', accept: 'Accept', decline: 'Decline', settings: 'Cookie settings'
     },
     es: {
       title: 'Cookies y medición de audiencia',
-      message: 'Medimos la audiencia con Google Analytics, solo si lo aceptas. Rechazar no cambia nada en tu visita y no se guarda nada antes de tu elección. Puedes cambiar de opinión en cualquier momento con «Configuración de cookies» al final de cada página. Consulta nuestra',
+      message: 'Medimos la audiencia con Google Analytics y Microsoft Clarity (que reproduce las visitas y genera mapas de calor), solo si lo aceptas. Rechazar no cambia nada en tu visita y no se guarda nada antes de tu elección. Puedes cambiar de opinión en cualquier momento con «Configuración de cookies» al final de cada página. Consulta nuestra',
       link: 'Política de privacidad', accept: 'Aceptar', decline: 'Rechazar', settings: 'Configuración de cookies'
     },
     fr: {
       title: "Cookies et mesure d'audience",
-      message: "Nous mesurons l'audience avec Google Analytics, uniquement si vous acceptez. Refuser ne change rien à votre visite, et rien n'est enregistré avant votre choix. Vous pouvez changer d'avis à tout moment avec « Paramètres des cookies » en bas de chaque page. Voir notre",
+      message: "Nous mesurons l'audience avec Google Analytics et Microsoft Clarity (qui rejoue les visites et produit des cartes de chaleur), uniquement si vous acceptez. Refuser ne change rien à votre visite, et rien n'est enregistré avant votre choix. Vous pouvez changer d'avis à tout moment avec « Paramètres des cookies » en bas de chaque page. Voir notre",
       link: 'Politique de confidentialité', accept: 'Accepter', decline: 'Refuser', settings: 'Paramètres des cookies'
     }
   };
@@ -57,7 +63,7 @@
     var domains = ['', host, '.' + host, '.' + host.replace(/^www\./, '')];
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gat') === 0) {
+      if (n === '_clck' || n === '_clsk' || n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gat') === 0) {
         domains.forEach(function (d) {
           document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
         });
@@ -85,6 +91,17 @@
     });
   }
 
+  function loadClarity() {
+    if (window.__clarityLoaded) return;
+    window.__clarityLoaded = true;
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(script);
+  }
+
   function removeBanner() {
     var el = document.getElementById('cookieConsent');
     if (el) el.remove();
@@ -96,7 +113,9 @@
     removeBanner();
     if (value === 'accepted') {
       loadGA4();
+      loadClarity();
     } else {
+      if (window.clarity) window.clarity('consent', false); // efface les cookies Clarity
       window['ga-disable-' + GA_MEASUREMENT_ID] = true;
       clearGaCookies();
       if (previous === 'accepted' || window.__ga4Loaded) location.reload();
@@ -161,6 +180,7 @@
     var consent = read();
     if (consent === 'accepted') {
       loadGA4();
+      loadClarity();
     } else if (consent === 'declined') {
       window['ga-disable-' + GA_MEASUREMENT_ID] = true;
     } else {
